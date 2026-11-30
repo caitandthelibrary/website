@@ -1,0 +1,8 @@
+{
+  // Name of the site inside Cloudflare (lowercase, dashes)
+  "name": "website",
+  // Pins Cloudflare's behaviour to this date so later updates don't change it
+  "compatibility_date": "2026-11-30",
+  // "Just serve the files in ./public"
+  "assets": { "directory": "./public" }
+}
