@@ -1,6 +1,8 @@
 body {
   margin: 0;
   min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40px 0;              /* space above and below */
   display: grid;
   place-items: center;          /* centres everything */
   font-family: system-ui, sans-serif;
@@ -10,6 +12,7 @@ body {
 main { width: min(90%, 420px); text-align: center; }
 .avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
 nav { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+nav h2 { margin: 16px 0; font-size: 1rem; font-weight: normal; }
 nav a {
   padding: 14px;
   border-radius: 12px;
@@ -20,3 +23,5 @@ nav a {
   font-weight: 600;
 }
 nav a:hover { background: #333; color: #fff; }
+nav a:focus-visible { outline: 3px solid #333; outline-offset: 3px; }   /* keyboard focus */
+.note { margin: 0; font-size: 0.875rem; }   /* small print, e.g. affiliate note */
