@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- A little stack of three books -->
-  <rect width="64" height="64" rx="14" fill="#fdf6f0"/>
-  <g stroke="#333" stroke-width="3">
-    <rect x="14" y="12" width="38" height="13" rx="2.5" fill="#f28c28"/>
-    <rect x="9" y="25" width="42" height="13" rx="2.5" fill="#d9432f"/>
-    <rect x="12" y="38" width="44" height="13" rx="2.5" fill="#34508c"/>
+  <!-- Three books on a shelf, matching the ones on the page -->
+  <rect width="64" height="64" rx="14" fill="#17524a"/>
+  <path d="M0 54h64a14 14 0 0 1-14 10H14A14 14 0 0 1 0 54z" fill="#2b7467"/>
+  <g stroke="#1d1a2b" stroke-width="2.5">
+    <rect x="13" y="7" width="40" height="14" rx="3" fill="#f7b83d"/>
+    <rect x="7" y="21" width="46" height="18" rx="3" fill="#f595bd"/>
+    <rect x="11" y="39" width="46" height="14" rx="3" fill="#7fc4ea"/>
   </g>
-  <g stroke="#fdf6f0" stroke-width="3">
-    <path d="M21 15v7M16 28v7M49 41v7"/>
-  </g>
+  <path d="M19 8.300h4v11.400h-4zM26 8.300h4v11.400h-4zM44 40.300h7v11.400h-7zM22 22.300h17v15.400H22z" fill="#fff4dc"/>
+  <path d="M30.500 36l-5.600-5.600a3.300 3.300 0 0 1 5.600-3.800 3.300 3.300 0 0 1 5.600 3.800z" fill="#1d1a2b"/>
 </svg>

@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <!-- Makes it scale properly on phones -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17524a">
   <title>@caitandthelibrary</title>
   <meta name="description" content="queer | autistic | books are my special interest. find my storygraph, pango shop, discounts, and socials.">
 
   <!-- Icons for browser tabs and phone home screens -->
-  <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 
   <!-- Preview card shown when the site is shared in DMs or posts -->
   <meta property="og:type" content="website">
@@ -20,34 +21,126 @@
   <meta property="og:image" content="https://caitandthelibrary.com/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cait holding a stack of books, next to the handle @caitandthelibrary">
+  <meta property="og:image:alt" content="Cait holding a stack of books, on a colorful illustrated bookshelf, next to the handle @caitandthelibrary">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <img class="avatar" src="avatar.jpg" alt="Cait holding a stack of books">
-    <h1>@caitandthelibrary</h1>
-    <p>queer | autistic | books are my special interest</p>
+    <header>
+      <h1><span>@cait</span><span>andthe</span><span>library</span></h1>
 
-    <!-- Each link is one <a> line. Copy a line to add another. -->
+      <!-- Top shelf: photo with decorative books and a plant -->
+      <div class="scene">
+        <svg viewBox="0 0 110 190" aria-hidden="true">
+          <g stroke="#1d1a2b" stroke-width="3">
+            <rect x="3" y="42" width="25" height="146" rx="3" fill="#f7b83d"/>
+            <rect x="28" y="16" width="30" height="172" rx="3" fill="#f595bd"/>
+            <rect x="58" y="60" width="20" height="128" rx="3" fill="#7fc4ea"/>
+            <rect x="78" y="34" width="28" height="154" rx="3" fill="#f0694e"/>
+          </g>
+          <g fill="#fff4dc">
+            <path d="M5 58h21v6H5zM5 164h21v6H5zM30 34h26v4H30zM30 42h26v4H30zM60 160h16v14H60zM80 56h24v26H80zM80 168h24v5H80z"/>
+            <circle cx="43" cy="150" r="7"/>
+          </g>
+          <path d="M92 76l-7-7a4 4 0 0 1 7-5 4 4 0 0 1 7 5z" fill="#1d1a2b"/>
+        </svg>
+        <img class="avatar" src="avatar.jpg" alt="Cait holding a stack of books">
+        <svg viewBox="0 0 110 190" aria-hidden="true">
+          <g stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round">
+            <rect x="4" y="128" width="98" height="20" rx="3" fill="#b9a0f2"/>
+            <rect x="10" y="148" width="96" height="20" rx="3" fill="#f7b83d"/>
+            <rect x="4" y="168" width="94" height="20" rx="3" fill="#f0694e"/>
+            <g class="leaves" fill="#8fd08a">
+              <path d="M55 92C50 60 34 44 14 40c2 26 16 46 41 52z"/>
+              <path d="M55 92c5-34 20-50 42-54 0 28-14 48-42 54z"/>
+              <path d="M55 90C40 62 42 34 56 12c14 22 14 52-1 78z"/>
+            </g>
+            <path d="M32 90h46l-6 38H38z" fill="#fff4dc"/>
+          </g>
+          <path d="M16 130v16M92 130v16M22 150v16M28 150v16M86 170v16" stroke="#fff4dc" stroke-width="4"/>
+        </svg>
+      </div>
+      <p class="plate">queer | autistic | books are my special interest</p>
+    </header>
+
+    <!-- Library card: to change the book, edit current-book.js.
+         The words here only show if that file has a typo or can't load. -->
+    <section class="card">
+      <h2>currently reading</h2>
+      <p class="book">so many books!</p>
+      <p class="author">my full list is on storygraph</p>
+      <script src="current-book.js"></script>
+      <script>
+        if (typeof bookTitle === "string" && typeof bookAuthor === "string") {
+          document.querySelector(".card .book").textContent = bookTitle;
+          document.querySelector(".card .author").textContent = "by " + bookAuthor;
+        }
+      </script>
+      <a class="more" href="https://app.thestorygraph.com/currently-reading/caitandthelibrary">see everything i'm reading</a>
+      <!-- Decoration: a little book that flips its own pages, and a stamp -->
+      <div class="extras" aria-hidden="true">
+        <div class="flipbook"><i></i><i></i><i></i></div>
+        <span class="stamp">checked out</span>
+      </div>
+    </section>
+
+    <!-- Each link in a "stack" is one <a> line. Copy a line to add another book.
+         The logo is the <img> part; logos are in the icons folder. -->
     <nav>
-      <h2>see what i'm reading!</h2>
-      <a href="https://app.thestorygraph.com/profile/caitandthelibrary">follow me on storygraph</a>
-      <h2>shop, discounts, & wishlist!</h2>
-      <a href="https://pangobooks.com/bookstore/caitandthelibrary">shop my pango</a>
-      <a href="https://pangobooks.com/CAITANDTHELIBRARY">get $5 off pango with code CAITANDTHELIBRARY (earns commission)</a>
-      <a href="https://soolla.co/?sca_ref=12736373.1S7igM7XdCsv">my fav craft & stationery bags!! (affiliate)</a>
-      <p class="note">i earn a small commission when you shop through my soolla link or use my pango code.</p>
-      <a href="https://bookshop.org/wishlists/304aa03440983240cec9eee447a6b51ed73ba291">buy me a book</a>
-      <h2>find me on socials!</h2>
-      <a href="https://www.threads.com/@caitandthelibrary">find me on threads</a>
-      <a href="https://bsky.app/profile/caitandthelibrary.bsky.social">add me on bluesky</a>
-      <a href="https://instagram.com/caitandthelibrary">follow me on instagram</a>
-      <h2>contact me!</h2>
-      <a href="mailto:caitandthelibrary@gmail.com">email me</a>
+      <section class="shelf">
+        <h2>follow my reading!</h2>
+        <div class="stack">
+          <a href="https://app.thestorygraph.com/profile/caitandthelibrary"><img src="icons/storygraph.svg" alt="">follow me on storygraph</a>
+        </div>
+      </section>
+
+      <section class="shelf">
+        <h2>shop, discounts, & wishlist!</h2>
+        <!-- Any link that earns money gets a <small class="tag"> -->
+        <p class="note">heads up: i get a small commission when you use anything with an <small class="tag">earns commission</small> tag.</p>
+        <a class="coupon" href="https://pangobooks.com/CAITANDTHELIBRARY">
+          <strong>get $5 off</strong>
+          <span>pango with code <b>CAITANDTHELIBRARY</b></span>
+          <small class="tag">earns commission</small>
+        </a>
+        <div class="stack">
+          <a href="https://pangobooks.com/bookstore/caitandthelibrary"><img src="icons/books.svg" alt="">shop my pango</a>
+          <a href="https://soolla.co/?sca_ref=12736373.1S7igM7XdCsv"><img src="icons/bag.svg" alt=""><span>my fav craft & stationery bags!! <small class="tag">earns commission</small></span></a>
+          <a href="https://bookshop.org/wishlists/304aa03440983240cec9eee447a6b51ed73ba291"><img src="icons/gift.svg" alt="">buy me a book</a>
+        </div>
+      </section>
+
+      <section class="shelf">
+        <h2>find me on socials!</h2>
+        <div class="stack">
+          <a href="https://www.threads.com/@caitandthelibrary"><img src="icons/threads.svg" alt="">find me on threads</a>
+          <a href="https://bsky.app/profile/caitandthelibrary.bsky.social"><img src="icons/bluesky.svg" alt="">add me on bluesky</a>
+          <a href="https://instagram.com/caitandthelibrary"><img src="icons/instagram.svg" alt="">follow me on instagram</a>
+        </div>
+      </section>
+
+      <section class="shelf">
+        <h2>contact me!</h2>
+        <!-- An open envelope: back, then the letter, then the front pocket -->
+        <a class="envelope" href="mailto:caitandthelibrary@gmail.com">
+          <svg viewBox="0 0 300 226" aria-hidden="true">
+            <path d="M4 98L138 12q12-8 24 0l134 86v126H4z" fill="#8468c9" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <span class="letter">email me</span>
+          <svg viewBox="0 0 300 226" aria-hidden="true">
+            <g fill="#b9a0f2" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M4 98l146 84L296 98v126H4z"/>
+              <path d="M6 222l112-58M294 222l-112-58" fill="none"/>
+            </g>
+            <path class="seal" d="M150 206l-23-23a13 13 0 0 1 23-16 13 13 0 0 1 23 16z" fill="#7fc4ea" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </section>
     </nav>
+
+    <footer>&copy; 2026 caitandthelibrary</footer>
   </main>
 </body>
 </html>

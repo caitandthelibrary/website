@@ -1,27 +1,276 @@
+/* Fonts are stored in the fonts folder, so nothing loads from other sites */
+@font-face { font-family: Shrikhand; src: url(fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Atkinson; src: url(fonts/atkinson-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Atkinson; font-weight: 700; src: url(fonts/atkinson-bold.woff2) format("woff2"); font-display: swap; }
+
+/* Colours used across the page. Change them here. */
+:root {
+  --wall: #f5b5c8;              /* behind the bookcase on big screens */
+  --case: #17524a;              /* painted bookcase */
+  --inside: #0d3530;            /* shadowy inside of a shelf */
+  --plank: #2b7467;             /* shelf edges */
+  --paper: #fff4dc;
+  --ink: #1d1a2b;
+  --tomato: #f0694e;
+  --marigold: #f7b83d;
+  --pink: #f595bd;
+  --sky: #7fc4ea;
+  --lilac: #b9a0f2;
+  --display: Shrikhand, Georgia, serif;
+}
+* { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  box-sizing: border-box;
-  padding: 40px 0;              /* space above and below */
-  display: grid;
-  place-items: center;          /* centres everything */
-  font-family: system-ui, sans-serif;
-  background: #fdf6f0;          /* page colour */
-  color: #333;                  /* text colour */
+  background: var(--case);
+  color: var(--paper);
+  font: 1.0625rem/1.4 Atkinson, system-ui, sans-serif;
 }
-main { width: min(90%, 420px); text-align: center; }
-.avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
-nav { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-nav h2 { margin: 16px 0; font-size: 1rem; font-weight: normal; }
-nav a {
-  padding: 14px;
-  border-radius: 12px;
-  background: #fff;
-  border: 2px solid #333;
-  color: inherit;
+main { max-width: 480px; margin: 0 auto; padding: 32px 20px 40px; background: var(--case); overflow-x: clip; }
+h1, h2, p { margin: 0; }
+h2, .book, .coupon strong { font-family: var(--display); font-weight: 400; }
+
+/* Name and top shelf */
+h1 { font: 400 clamp(3.4rem, 20vw, 5.6rem)/0.86 var(--display); color: var(--marigold); }
+h1 span { display: block; width: fit-content; }
+h1 span:nth-child(2) { margin-left: auto; margin-right: 4%; color: var(--pink); }
+h1 span:nth-child(3) { margin-left: 8%; color: var(--sky); }
+.scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 22px 12px 0;
+  background: var(--inside);
+  border-radius: 200px 200px 0 0;
+  border-bottom: 14px solid var(--plank);
+}
+.scene svg { flex: 1 1 0; min-width: 0; max-width: 110px; display: block; }
+.avatar {
+  display: block;
+  width: 44%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 5px solid var(--paper);
+  border-bottom: 0;
+  border-radius: 100px 100px 0 0;
+}
+.plate { padding: 12px 8px; text-align: center; font-weight: 700; text-wrap: balance; }
+
+/* Currently reading: a library checkout card */
+.card {
+  position: relative;
+  margin: 28px 6px 8px;
+  padding: 16px 20px 18px;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+}
+.card h2 { padding-bottom: 8px; margin-bottom: 14px; border-bottom: 3px double var(--ink); font-size: 1.15rem; }
+.card .book { font-size: 1.8rem; line-height: 1.1; }
+.card .author { margin-top: 6px; }
+.more { display: inline-block; padding: 10px 0; color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.extras { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.stamp {
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border: 3px solid #b5301c;
+  border-radius: 4px;
+  color: #b5301c;
+  font: 700 0.95rem/1.4 "Courier New", monospace;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+}
+/* The open book: two still pages on a cover, plus three <i> pages that turn */
+.flipbook {
+  position: relative;
+  flex: none;
+  width: 90px;
+  height: 60px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--tomato);
+  perspective: 500px;
+}
+.flipbook::before, .flipbook::after, .flipbook i {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 50%;
+  width: calc(50% - 4px);
+  border: 1.5px solid var(--ink);
+  border-radius: 0 4px 4px 0;
+  /* lines of writing */
+  background: linear-gradient(#fff, #fff) top / 100% 7px no-repeat, repeating-linear-gradient(#fff 0 5px, #a9a3b8 5px 7px);
+}
+.flipbook::before { transform: scaleX(-1); transform-origin: left; }
+.flipbook i { transform-origin: left; }
+
+/* Shelves */
+.shelf {
+  margin-top: 32px;
+  padding: 18px 14px 0;
+  background: var(--inside);
+  border-bottom: 14px solid var(--plank);
+  border-radius: 10px 10px 0 0;
+}
+.shelf h2 { margin-bottom: 18px; font-size: 1.5rem; line-height: 1.15; }
+
+/* Links: each one is a book lying in a stack */
+.stack a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 9px 42px 9px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
+  transition: transform 0.25s;
 }
-nav a:hover { background: #333; color: #fff; }
-nav a:focus-visible { outline: 3px solid #333; outline-offset: 3px; }   /* keyboard focus */
-.note { margin: 0; font-size: 0.875rem; }   /* small print, e.g. affiliate note */
+/* The logo sticker */
+.stack img {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: transform 0.35s;
+}
+/* Cream bands at the end of the spine, like the books on the top shelf */
+.stack a::after {
+  content: "";
+  position: absolute;
+  inset: 0 12px 0 auto;
+  width: 20px;
+}
+/* Colours, sizes and patterns repeat down each stack, so new books are styled for you */
+.stack a:nth-child(3n+1) { background: var(--marigold); margin-right: 14px; }
+.stack a:nth-child(3n+2) { background: var(--pink); margin-left: 12px; }
+.stack a:nth-child(3n) { background: var(--sky); margin-right: 6px; }
+.shelf:nth-of-type(even) .stack a:nth-child(3n+1) { background: var(--lilac); }
+.shelf:nth-of-type(even) .stack a:nth-child(3n+2) { background: var(--tomato); }
+/* two thin bands */
+.stack a:nth-child(3n+1)::after { border: solid var(--paper); border-width: 0 5px; }
+/* a label with a heart */
+.stack a:nth-child(3n+2)::after {
+  content: "\2665\FE0E";
+  content: "\2665\FE0E" / "";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  background: var(--paper);
+  font: 16px/1 system-ui, sans-serif;
+}
+/* one thick band and one thin */
+.stack a:nth-child(3n)::after { background: linear-gradient(90deg, var(--paper) 11px, transparent 11px 16px, var(--paper) 16px); }
+
+/* Discount coupon */
+.coupon {
+  display: block;
+  margin-bottom: 20px;
+  padding: 14px 26px;
+  color: var(--ink);
+  text-decoration: none;
+  /* paper with a round notch cut out of each side */
+  background:
+    radial-gradient(circle at 0 50%, transparent 11px, var(--paper) 12px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 11px, var(--paper) 12px) right / 51% 100% no-repeat;
+}
+.coupon strong { display: block; font-size: 2.3rem; line-height: 1.1; color: #b5301c; }
+.coupon:hover strong { text-decoration: underline; text-decoration-thickness: 3px; }
+.note { margin-bottom: 18px; font-size: 0.9375rem; line-height: 1.6; }   /* explains the commission tags */
+
+/* The sticker on links that earn commission */
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 2px dashed var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.coupon .tag { margin-top: 8px; }
+
+footer { margin-top: 28px; text-align: center; font-size: 0.9375rem; }
+
+/* Email envelope, with a letter peeking out */
+.envelope {
+  position: relative;
+  display: block;
+  width: 84%;
+  max-width: 300px;
+  aspect-ratio: 300 / 226;
+  margin: 0 auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+.envelope svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letter {
+  position: absolute;
+  inset: 14% 11% 12%;
+  padding-top: 9%;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  font: 400 clamp(1.6rem, 8.5vw, 2.1rem)/1 var(--display);
+  text-align: center;
+  transition: transform 0.3s;
+}
+.envelope:hover .letter { text-decoration: underline; text-decoration-thickness: 3px; }
+
+a:focus-visible { outline: 4px solid #fff; outline-offset: 3px; z-index: 1; }   /* keyboard focus */
+.card a:focus-visible { outline-color: var(--ink); }
+
+/* Big screens: the bookcase stands against a pink wall */
+@media (min-width: 600px) {
+  body { padding: 40px 0; background: var(--wall); }
+  main { padding: 40px 32px 48px; border: 10px solid var(--plank); border-radius: 18px 18px 0 0; }
+}
+
+/* Movement. All of it stops within five seconds, and none of it
+   runs for people whose device is set to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* When the page opens: pages turn, the stamp lands, the plant sways */
+  .flipbook i { animation: turn-page 1.9s ease-in-out 2 both; }
+  .flipbook i:nth-child(2) { animation-delay: 0.4s; }
+  .flipbook i:nth-child(3) { animation-delay: 0.8s; }
+  .stamp { animation: stamp 0.45s 0.9s ease-in both; }
+  .leaves { transform-origin: 55px 92px; animation: sway 2.2s ease-in-out 2; }
+
+  /* As you scroll: books slide into their stacks (skipped by older browsers) */
+  @supports (animation-timeline: view()) {
+    .stack a { animation: shelve linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .stack a:nth-child(even) { --from: 70px; }
+    .letter { animation: post linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+
+  /* When you point at or tap something */
+  .stack a:hover, .stack a:active { transform: translateX(8px) rotate(-1.5deg); z-index: 1; }
+  .stack a:hover img, .stack a:active img { transform: rotate(-14deg) scale(1.15); }
+  .card:hover .flipbook i { animation-name: turn-page-again; }
+  .coupon:hover, .coupon:active { animation: wiggle 0.5s; }
+  .envelope:hover .letter, .envelope:active .letter { transform: translateY(-14px) rotate(-2deg); }
+  .seal { transform-box: fill-box; transform-origin: center; }
+  .envelope:hover .seal, .envelope:active .seal { animation: heartbeat 0.6s 2; }
+}
+@keyframes turn-page { 0% { transform: rotateY(0); } 60%, 100% { transform: rotateY(-180deg); } }
+@keyframes turn-page-again { 0% { transform: rotateY(0); } 60%, 100% { transform: rotateY(-180deg); } }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-7deg) scale(2.4); } 70% { opacity: 1; transform: rotate(-7deg) scale(0.92); } 100% { transform: rotate(-7deg); } }
+@keyframes sway { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes shelve { from { translate: var(--from, -70px) 0; } to { translate: 0 0; } }
+@keyframes wiggle { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+@keyframes heartbeat { 50% { transform: scale(1.25); } }
+@keyframes post { from { translate: 0 45%; } to { translate: 0 0; } }
